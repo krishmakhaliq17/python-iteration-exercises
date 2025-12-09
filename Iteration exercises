@@ -1,0 +1,323 @@
+# ===============================================
+# PYTHON ITERATION PRACTICE SHEET SOLUTIONS
+# ===============================================
+
+## TASK 1 - BASIC WHILE LOOP
+# Create a while loop that prints numbers from 1 to 10.
+print("\n--- TASK 1: BASIC WHILE LOOP ---")
+i = 1
+while i <= 10:
+    print(i)
+    i += 1
+
+# ---
+
+## TASK 2 - COUNTDOWN WHILE LOOP
+# Use a while loop to count down from 10 to 0 and print "Blast off!" at the end.
+print("\n--- TASK 2: COUNTDOWN WHILE LOOP ---")
+count = 10
+while count >= 0:
+    print(count)
+    count -= 1
+print("Blast off!")
+
+# ---
+
+## TASK 3 - WHILE LOOP USER INPUT SUM
+# Ask the user for numbers repeatedly. Stop only when they type 0.
+# Print the sum of all numbers entered (excluding zero).
+print("\n--- TASK 3: WHILE LOOP USER INPUT SUM ---")
+# NOTE: This task requires user interaction to run properly.
+total_sum = 0
+number = -1 # Initialize with a non-zero value to enter the loop
+print("Enter numbers to sum them up. Enter 0 to stop.")
+while number != 0:
+    try:
+        # Using a fixed input value for demonstrating code execution without user interaction:
+        # For actual use, uncomment the line below:
+        # number = int(input("Enter a number (0 to stop): "))
+        
+        # --- Using placeholder for file output demonstration ---
+        # Simulate user input sequence: 5, 10, 0
+        if number == -1:
+            number = 5
+        elif number == 5:
+            number = 10
+        elif number == 10:
+            number = 0
+        # --- End placeholder ---
+        
+        if number != 0 and number != -1: # exclude the -1 initialization
+             total_sum += number
+             print(f"Added {number}. Current sum: {total_sum}") # Print step for context
+
+    except ValueError:
+        # This part handles non-integer input if using the live input() line
+        print("Invalid input ignored.")
+        number = -1 # Reset number if using live input to ensure loop continues
+
+print("The sum of the numbers (excluding zero) is:", total_sum)
+
+# ---
+
+## TASK 4 - WHILE LOOP PASSWORD CHECK
+# Ask the user to enter a password. Repeat until they enter "python123".
+print("\n--- TASK 4: WHILE LOOP PASSWORD CHECK ---")
+# NOTE: This task requires user interaction to run properly.
+correct_password = "python123"
+user_password = ""
+print("Simulating password check...")
+while user_password != correct_password:
+    # For actual use, uncomment the line below:
+    # user_password = input("Enter the password: ")
+    
+    # --- Using placeholder for file output demonstration ---
+    # Simulate failed attempts, then success
+    if user_password == "":
+        user_password = "wrong"
+        print("Attempt: 'wrong' - Failed")
+    elif user_password == "wrong":
+        user_password = "python123"
+        print("Attempt: 'python123' - Success")
+    # --- End placeholder ---
+
+print("Access granted")
+
+# ---
+
+## TASK 5 - BASIC FOR LOOP
+# Using a for loop, print each item in the list: ["apple", "banana", "cherry", "orange"]
+print("\n--- TASK 5: BASIC FOR LOOP ---")
+fruits = ["apple", "banana", "cherry", "orange"]
+for fruit in fruits:
+    print(fruit)
+
+# ---
+
+## TASK 6 - FOR LOOP WITH RANGE
+# Print all even numbers from 2 to 20 using range().
+print("\n--- TASK 6: FOR LOOP WITH RANGE ---")
+for num in range(2, 21, 2):
+    print(num)
+
+# ---
+
+## TASK 7 - STRING ITERATION
+# Given text = "Python". Print every letter on a new line.
+print("\n--- TASK 7: STRING ITERATION ---")
+text = "Python"
+for letter in text:
+    print(letter)
+
+# ---
+
+## TASK 8 - LOOP + IF CONDITION
+# Given numbers = [3, 10, 6, 15, 2, 9]. Print only numbers greater than 5.
+print("\n--- TASK 8: LOOP + IF CONDITION ---")
+numbers = [3, 10, 6, 15, 2, 9]
+for num in numbers:
+    if num > 5:
+        print(num)
+
+# ---
+
+## TASK 9 - TOTAL WITH LOOP
+# Using a for loop, calculate the total of: [5, 12, 18, 3, 9]
+print("\n--- TASK 9: TOTAL WITH LOOP ---")
+data = [5, 12, 18, 3, 9]
+total = 0
+for num in data:
+    total += num
+print("The total is:", total)
+
+# ---
+
+## TASK 10 - PRINT A 3x3 SQUARE
+# Using nested loops, print: ***, ***, ***
+print("\n--- TASK 10: PRINT A 3x3 SQUARE ---")
+for row in range(3):
+    for col in range(3):
+        print("*", end="")
+    print() # Newline after each row
+
+# ---
+
+## TASK 11 - LOOP WITH BREAK
+# Keep asking user for numbers. Stop if they enter a negative number. Print "Stopped".
+print("\n--- TASK 11: LOOP WITH BREAK ---")
+# NOTE: This task requires user interaction to run properly.
+print("Simulating loop with break (stops on negative number)...")
+simulated_inputs = [5, 10, -1] # Example inputs
+for i, user_input in enumerate(simulated_inputs):
+    print(f"Input {i+1}: {user_input}")
+    if user_input < 0:
+        break
+print("Stopped")
+
+# ---
+
+## TASK 12 - LOOP WITH CONTINUE
+# Loop through numbers 1-20. Print all numbers except multiples of 4.
+print("\n--- TASK 12: LOOP WITH CONTINUE ---")
+for num in range(1, 21):
+    if num % 4 == 0:
+        continue # Skip multiples of 4
+    print(num)
+
+# ---
+
+## TASK 13 - REWRITE WHILE LOOP AS FOR LOOP
+# Rewrite the while loop (1 to 5) as a for loop.
+print("\n--- TASK 13: REWRITE WHILE LOOP AS FOR LOOP ---")
+# Original: i=1; while i<=5: print(i); i+=1
+for i in range(1, 6):
+    print(i)
+
+# ---
+
+## TASK 14 - MENU WITH WHILE LOOP
+# Create a program with a menu that repeats until user chooses 3 (Exit).
+print("\n--- TASK 14: MENU WITH WHILE LOOP ---")
+# NOTE: This task requires user interaction to run properly.
+choice = 0
+simulated_choices = [1, 2, 4, 3] # Example inputs
+choice_index = 0
+while choice != 3:
+    print("\n--- Menu ---")
+    print("1. Say Hello")
+    print("2. Show a number")
+    print("3. Exit")
+    
+    # --- Using placeholder for file output demonstration ---
+    if choice_index < len(simulated_choices):
+        choice = simulated_choices[choice_index]
+        print(f"Simulated Choice: {choice}")
+        choice_index += 1
+    else:
+        # Prevent infinite loop if list exhausted without '3'
+        choice = 3 
+    # --- End placeholder ---
+        
+    if choice == 1:
+        print("Hello!")
+    elif choice == 2:
+        print("The number is 42.")
+    elif choice == 3:
+        print("Exiting program. Goodbye!")
+    else:
+        print("Invalid choice. Please choose 1, 2, or 3.")
+
+# ---
+
+## TASK 15 - FILTER NAMES
+# Print only names that start with 'A'.
+print("\n--- TASK 15: FILTER NAMES ---")
+students = ["Ali", "Burak", "Sofia", "Aisha", "Tom"]
+for name in students:
+    if name.startswith('A'):
+        print(name)
+
+# ---
+
+## TASK 16 - SUM + AVERAGE
+# Given scores = [70, 80, 85, 90, 75]. Print total and average.
+print("\n--- TASK 16: SUM + AVERAGE ---")
+scores = [70, 80, 85, 90, 75]
+total = 0
+for score in scores:
+    total += score
+    
+count = len(scores)
+average = total / count
+
+print("Total score:", total)
+print("Average score:", average)
+
+# ---
+
+## TASK 17 - COUNT LETTERS
+# Count how many times "a" appears in: "Banana is an amazing fruit"
+print("\n--- TASK 17: COUNT LETTERS ---")
+sentence = "Banana is an amazing fruit"
+count_a = 0
+
+for char in sentence:
+    if char.lower() == "a": 
+        count_a += 1
+
+print(f"The letter 'a' appears {count_a} times.")
+
+# ---
+
+## TASK 18 - AGE FILTER
+# Print only ages 18 or older.
+print("\n--- TASK 18: AGE FILTER ---")
+ages = [12, 25, 17, 30, 18, 14]
+print("Ages 18 or older:")
+for age in ages:
+    if age >= 18:
+        print(age)
+
+# ---
+
+## TASK 19 - BUILD VOWEL STRING
+# Extract vowels from: word = "developer" and build a new string.
+print("\n--- TASK 19: BUILD VOWEL STRING ---")
+word = "developer"
+vowels = "aeiou"
+vowel_string = ""
+
+for letter in word:
+    if letter in vowels:
+        vowel_string += letter 
+
+print("The extracted vowel string is:", vowel_string)
+
+# ---
+
+## TASK 20 - MINI PROJECT
+# Ask user for 5 numbers -> store in list. Print: highest, lowest, sum, numbers greater than average.
+print("\n--- TASK 20: MINI PROJECT ---")
+# NOTE: This task uses simulated input for the list creation.
+numbers = []
+print("Simulating user input for 5 numbers: 10, 20, 30, 40, 50")
+
+# Simulate user input
+simulated_numbers = [10, 20, 30, 40, 50]
+for num in simulated_numbers:
+    numbers.append(num)
+
+if numbers:
+    # Calculate sum, average, highest, and lowest
+    total = sum(numbers)
+    count = len(numbers)
+    average = total / count
+    highest = max(numbers)
+    lowest = min(numbers)
+
+    # Find numbers greater than average
+    above_average = []
+    for num in numbers:
+        if num > average:
+            above_average.append(num)
+
+    # Print results
+    print(f"\nList of numbers: {numbers}")
+    print(f"Highest: {highest}")
+    print(f"Lowest: {lowest}")
+    print(f"Sum: {total}")
+    print(f"Average: {average:.2f}")
+    print(f"Numbers greater than average ({average:.2f}): {above_average}")
+else:
+    print("No numbers were entered.")
+       
+
+
+
+
+    
+
+
+
+    
+     
